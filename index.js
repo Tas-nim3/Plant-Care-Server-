@@ -27,6 +27,13 @@ async function run() {
 
    const plantCollection = client.db('plantDB').collection('plants')
 
+  app.get('/plants',async(req, res)=>{
+    const result = await plantCollection.find().toArray();
+    res.send(result);
+  })
+
+
+
 
    app.post('/plants',async(req, res)=>{
     const newPlant = req.body;
