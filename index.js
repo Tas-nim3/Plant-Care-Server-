@@ -25,8 +25,10 @@ async function run() {
     // Connect the client to the server	(optional starting in v4.7)
     await client.connect();
 
+
    const plantCollection = client.db('plantDB').collection('plants')
 
+   
   app.get('/plants',async(req, res)=>{
     const result = await plantCollection.find().toArray();
     res.send(result);
@@ -49,7 +51,17 @@ async function run() {
 
 
 
+app.get('/plants/user/:email', async (req, res) => {
+  const email = req.params.email;
+  const plants = await plantCollection.find({ userEmail: email }).toArray();
+  res.send(plants);
+});
 
+app.delete('/plants/:id', async (req, res) => {
+  const id = req.params.id;
+  const result = await plantCollection.deleteOne({ _id: new ObjectId(id) });
+  res.send(result);
+});
 
     // Send a ping to confirm a successful connection
     await client.db("admin").command({ ping: 1 });
