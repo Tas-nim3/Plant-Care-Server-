@@ -57,12 +57,36 @@ app.get('/plants/user/:email', async (req, res) => {
   res.send(plants);
 });
 
+
+
+app.put('/plants/:id', async (req, res) => {
+const id = req.params.id;
+const filter = {_id: new ObjectId(id) }
+const options = {upsert : true};
+const updatedPlant = req.body;
+const updatedDoc ={
+  $set : updatedPlant
+}
+const result = await plantCollection.updateOne(filter,updatedDoc,options);
+
+res.send(result);
+})
+
+
+
+
+
+
+
 app.delete('/plants/:id', async (req, res) => {
   const id = req.params.id;
   const result = await plantCollection.deleteOne({ _id: new ObjectId(id) });
   res.send(result);
 });
 
+
+
+ 
     // Send a ping to confirm a successful connection
     await client.db("admin").command({ ping: 1 });
     console.log("Pinged your deployment. You successfully connected to MongoDB!");
