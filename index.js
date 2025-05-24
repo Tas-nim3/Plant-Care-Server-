@@ -72,19 +72,16 @@ const result = await plantCollection.updateOne(filter,updatedDoc,options);
 res.send(result);
 })
 
+//Delete Plant From My Plants Page
 
+app.delete('/plants/:id', async (req, res) =>{
 
-
-
-
-
-app.delete('/plants/:id', async (req, res) => {
   const id = req.params.id;
+
   const result = await plantCollection.deleteOne({ _id: new ObjectId(id) });
+
   res.send(result);
 });
-
-
 
  
     // Send a ping to confirm a successful connection
